@@ -1,0 +1,114 @@
+table Date
+	lineageTag: f727b6eb-ae19-58d9-bf55-5be52212f4c9
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: dd mmm yyyy
+		lineageTag: f5db6a34-2255-58e5-932a-74c605fd9e98
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 54eea853-8550-55bb-a308-b99280287447
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = User
+
+	column Quarter
+		dataType: string
+		lineageTag: 8474e6e1-35a3-5e6a-99a5-02509273eed6
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = User
+
+	column 'Month No'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 40ea4b13-335f-57f8-9f63-d478ba8cff8e
+		summarizeBy: none
+		sourceColumn: Month No
+
+		annotation SummarizationSetBy = User
+
+	column Month
+		dataType: string
+		lineageTag: 002ca683-a2c9-5f76-b407-03b31e67d5aa
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: 'Month No'
+
+		annotation SummarizationSetBy = User
+
+	column 'Year Month'
+		dataType: string
+		lineageTag: 5871eeec-9c91-5041-8ec9-7bc40a12accd
+		summarizeBy: none
+		sourceColumn: Year Month
+		sortByColumn: 'Year Month No'
+
+		annotation SummarizationSetBy = User
+
+	column 'Year Month No'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 91309ab5-015b-5131-8f13-ba144306298c
+		summarizeBy: none
+		sourceColumn: Year Month No
+
+		annotation SummarizationSetBy = User
+
+	column 'Month Start'
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: a772acbe-721b-5979-8265-87917415885d
+		summarizeBy: none
+		sourceColumn: Month Start
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'ISO Week'
+		dataType: int64
+		formatString: 0
+		lineageTag: d7cd941d-d504-574a-80b4-40dda069b028
+		summarizeBy: none
+		sourceColumn: ISO Week
+
+		annotation SummarizationSetBy = User
+
+	column 'Weekday No'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7099634a-4e7b-5a2c-ad07-4279b89b7119
+		summarizeBy: none
+		sourceColumn: Weekday No
+
+		annotation SummarizationSetBy = User
+
+	partition Date = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    View = Source{[Schema = "rpt", Item = "dim_date"]}[Data],
+				    Typed = Table.TransformColumnTypes(View, {{"Date", type date}, {"Year", Int64.Type}, {"Quarter", type text}, {"Month No", Int64.Type}, {"Month", type text}, {"Year Month", type text}, {"Year Month No", Int64.Type}, {"Month Start", type date}, {"ISO Week", Int64.Type}, {"Weekday No", Int64.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

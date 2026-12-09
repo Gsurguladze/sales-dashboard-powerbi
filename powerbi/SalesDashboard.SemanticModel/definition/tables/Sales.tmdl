@@ -1,0 +1,185 @@
+table Sales
+	lineageTag: 0feb88de-2bdc-54a1-8a38-edf84a861512
+
+	/// Invoiced net revenue (after discounts). Open and cancelled orders are excluded in the SQL view.
+	measure Revenue = SUM ( Sales[Net Amount] )
+		formatString: €#,0
+		displayFolder: Revenue
+		lineageTag: 53dbf792-753c-53ab-94fe-b38ed34e34f8
+
+	/// Purchase cost of the invoiced lines.
+	measure Cost = SUM ( Sales[Cost Amount] )
+		formatString: €#,0
+		displayFolder: Margin
+		lineageTag: 16679729-0629-5516-8ea2-7edb54f7f156
+
+	measure 'Gross Margin' = [Revenue] - [Cost]
+		formatString: €#,0
+		displayFolder: Margin
+		lineageTag: 7ce2c508-2b0d-543b-9f4f-0f9b2fa67ec8
+
+	measure 'Gross Margin %' = DIVIDE ( [Gross Margin], [Revenue] )
+		formatString: 0.0%
+		displayFolder: Margin
+		lineageTag: d0d480a6-df19-51e5-a217-aaab1a721825
+
+	/// Discount as a share of revenue before discount.
+	measure 'Discount %' = DIVIDE ( SUM ( Sales[Discount Amount] ), [Revenue] + SUM ( Sales[Discount Amount] ) )
+		formatString: 0.0%
+		displayFolder: Margin
+		lineageTag: 190a212f-10d1-544c-a495-f2b71a43ac72
+
+	measure Orders = DISTINCTCOUNT ( Sales[Order No] )
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: 7c5f37ce-cd10-5d99-8002-73dfd1571908
+
+	measure 'Avg Order Value' = DIVIDE ( [Revenue], [Orders] )
+		formatString: €#,0
+		displayFolder: Volume
+		lineageTag: 2450353b-eed8-553d-9394-54ebb59fb742
+
+	/// Customers with at least one invoice.
+	measure Customers = DISTINCTCOUNT ( Sales[Customer Key] )
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: 3e089dab-ae0f-586d-8c58-3e4599413993
+
+	/// Latest invoice in the data. Comparisons stop at this date so a part year is not compared with a full year.
+	measure 'Last Invoice Date' = CALCULATE ( MAX ( Sales[Invoice Date] ), REMOVEFILTERS () )
+		formatString: dd mmm yyyy
+		displayFolder: Time
+		lineageTag: d6e528aa-18e5-5412-8ab4-b1f22c2555c7
+
+	/// Revenue in the same period one year earlier, up to the same day of the year.
+	measure 'Revenue PY' =
+			VAR LastInvoice = [Last Invoice Date]
+			VAR DatesWithData = FILTER ( VALUES ( 'Date'[Date] ), 'Date'[Date] <= LastInvoice )
+			RETURN
+			    CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( DatesWithData ) )
+		formatString: €#,0
+		displayFolder: Time
+		lineageTag: 8fd7b321-e676-55b8-b3f2-2a1d8d79e87e
+
+	measure 'Revenue YoY %' =
+			IF (
+			    NOT ISBLANK ( [Revenue] ),
+			    DIVIDE ( [Revenue] - [Revenue PY], [Revenue PY] )
+			)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Time
+		lineageTag: 4d46676a-fba2-547f-bcd8-53e4e37b9b90
+
+	column 'Invoice Date'
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: c7d222ae-a754-542a-80a5-ebfe19bc3dac
+		summarizeBy: none
+		sourceColumn: Invoice Date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Order No'
+		dataType: string
+		isHidden
+		lineageTag: d0de3c8e-98b3-52ce-9e53-fcbaa2f13706
+		summarizeBy: none
+		sourceColumn: Order No
+
+		annotation SummarizationSetBy = User
+
+	column 'Line No'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0c34d4ab-f200-5110-9400-2fac93127155
+		summarizeBy: none
+		sourceColumn: Line No
+
+		annotation SummarizationSetBy = User
+
+	column 'Customer Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1f97b26b-52f0-52d0-a02f-d4b8c490a739
+		summarizeBy: none
+		sourceColumn: Customer Key
+
+		annotation SummarizationSetBy = User
+
+	column 'Product Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5f6868c5-a6a3-5736-89cf-dd030eba47fa
+		summarizeBy: none
+		sourceColumn: Product Key
+
+		annotation SummarizationSetBy = User
+
+	column 'Region Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e77e0013-d424-5388-a685-d9713235ac60
+		summarizeBy: none
+		sourceColumn: Region Key
+
+		annotation SummarizationSetBy = User
+
+	column Quantity
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 1deda27d-17c1-5399-aa0c-28ecb50f57c7
+		summarizeBy: none
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = User
+
+	column 'Net Amount'
+		dataType: decimal
+		isHidden
+		formatString: €#,0.00
+		lineageTag: 9ac4825d-6207-5ec7-8d95-8af5a2b9402f
+		summarizeBy: none
+		sourceColumn: Net Amount
+
+		annotation SummarizationSetBy = User
+
+	column 'Discount Amount'
+		dataType: decimal
+		isHidden
+		formatString: €#,0.00
+		lineageTag: e77e0f1d-480c-59a9-b9a3-140a290ef4fd
+		summarizeBy: none
+		sourceColumn: Discount Amount
+
+		annotation SummarizationSetBy = User
+
+	column 'Cost Amount'
+		dataType: decimal
+		isHidden
+		formatString: €#,0.00
+		lineageTag: 97a0fa7e-f92f-5c55-a8df-d6f36471398b
+		summarizeBy: none
+		sourceColumn: Cost Amount
+
+		annotation SummarizationSetBy = User
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    View = Source{[Schema = "rpt", Item = "fact_sales"]}[Data],
+				    Typed = Table.TransformColumnTypes(View, {{"Invoice Date", type date}, {"Order No", type text}, {"Line No", Int64.Type}, {"Customer Key", Int64.Type}, {"Product Key", Int64.Type}, {"Region Key", Int64.Type}, {"Quantity", Int64.Type}, {"Net Amount", Currency.Type}, {"Discount Amount", Currency.Type}, {"Cost Amount", Currency.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

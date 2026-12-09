@@ -1,0 +1,10 @@
+expression Server = "127.0.0.1,14333" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: e7f886de-ed6d-5e1d-9a55-ea65db2f5286
+
+	annotation PBI_ResultType = Text
+
+expression Database = "SalesDemo" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 53f1b0c4-8a33-5ee3-9dc8-a737ae72316e
+
+	annotation PBI_ResultType = Text
+

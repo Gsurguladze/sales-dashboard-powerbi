@@ -1,0 +1,104 @@
+table Customer
+	lineageTag: 05759126-15fd-5d77-9601-e569db1e7eda
+
+	column 'Customer Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 722a1c48-1ba2-538e-90c4-17ece423b16b
+		summarizeBy: none
+		sourceColumn: Customer Key
+
+		annotation SummarizationSetBy = User
+
+	column 'Customer No'
+		dataType: string
+		lineageTag: 7b04b27a-5529-5a65-8b70-0e6898903897
+		summarizeBy: none
+		sourceColumn: Customer No
+
+		annotation SummarizationSetBy = User
+
+	column Customer
+		dataType: string
+		lineageTag: 3dc2c5b9-a2b4-5c56-81f1-47c767568dd8
+		summarizeBy: none
+		sourceColumn: Customer
+
+		annotation SummarizationSetBy = User
+
+	column Segment
+		dataType: string
+		lineageTag: e4c0f8a3-93e4-55e5-9849-6fdf3425c47c
+		summarizeBy: none
+		sourceColumn: Segment
+
+		annotation SummarizationSetBy = User
+
+	column City
+		dataType: string
+		lineageTag: abafb567-a7d3-54d1-875d-48756976fd47
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = User
+
+	column 'Sales Rep'
+		dataType: string
+		lineageTag: b5e94dbe-aabb-590d-ac27-0562d317ccc4
+		summarizeBy: none
+		sourceColumn: Sales Rep
+
+		annotation SummarizationSetBy = User
+
+	column 'Standard Discount'
+		dataType: double
+		formatString: 0%
+		lineageTag: 06ad8cc5-4bff-57eb-aaa7-a4da28ed72a1
+		summarizeBy: none
+		sourceColumn: Standard Discount
+
+		annotation SummarizationSetBy = User
+
+	column 'First Order'
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: cf244ef1-9bad-5016-95ed-79c7f970a66e
+		summarizeBy: none
+		sourceColumn: First Order
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Closed On'
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 45b6952b-e70d-5b12-9be3-52ee2433f933
+		summarizeBy: none
+		sourceColumn: Closed On
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Customer Status'
+		dataType: string
+		lineageTag: 3ec24b08-1629-5cd7-99af-1fdb0d3ae29f
+		summarizeBy: none
+		sourceColumn: Customer Status
+
+		annotation SummarizationSetBy = User
+
+	partition Customer = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    View = Source{[Schema = "rpt", Item = "dim_customer"]}[Data],
+				    Typed = Table.TransformColumnTypes(View, {{"Customer Key", Int64.Type}, {"Customer No", type text}, {"Customer", type text}, {"Segment", type text}, {"City", type text}, {"Sales Rep", type text}, {"Standard Discount", type number}, {"First Order", type date}, {"Closed On", type date}, {"Customer Status", type text}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

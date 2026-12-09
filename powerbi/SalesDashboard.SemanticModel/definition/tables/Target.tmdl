@@ -1,0 +1,71 @@
+table Target
+	lineageTag: 710992fa-f7bc-5b42-97ae-3fd0810d807c
+
+	/// Monthly revenue target per region.
+	measure Target = SUM ( Target[Target Amount] )
+		formatString: €#,0
+		lineageTag: 1cc6d038-8afc-567b-80be-8015cd6d3933
+
+	/// Targets of the months that have started, up to the last invoice date.
+	measure 'Target to Date' =
+			VAR LastInvoice = [Last Invoice Date]
+			RETURN
+			    CALCULATE ( [Target], FILTER ( VALUES ( 'Date'[Date] ), 'Date'[Date] <= LastInvoice ) )
+		formatString: €#,0
+		lineageTag: d872237e-40a4-539f-ba74-a44aa4441ed4
+
+	measure 'Revenue vs Target %' = DIVIDE ( [Revenue], [Target to Date] )
+		formatString: 0.0%
+		lineageTag: 5babab19-900f-5b1a-a98f-c4ca1e6c83be
+
+	/// Bar colour: green at or above target, amber within 5%, red below.
+	measure 'Target Status Color' =
+			VAR Pct = [Revenue vs Target %]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( Pct ), BLANK (), Pct >= 1, "#2E8B57", Pct >= 0.95, "#D4A017", "#C0392B" )
+		lineageTag: e2529245-5952-538b-bac4-4fc85b520cb0
+
+	column 'Month Start'
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: fdc308ce-6976-545e-8f91-ed0a6193a80d
+		summarizeBy: none
+		sourceColumn: Month Start
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Region Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7aee17c5-e097-55ce-8427-712b2ae5e323
+		summarizeBy: none
+		sourceColumn: Region Key
+
+		annotation SummarizationSetBy = User
+
+	column 'Target Amount'
+		dataType: decimal
+		isHidden
+		formatString: €#,0
+		lineageTag: f11bc5f2-0e94-5fac-a28c-8aabec617415
+		summarizeBy: none
+		sourceColumn: Target Amount
+
+		annotation SummarizationSetBy = User
+
+	partition Target = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    View = Source{[Schema = "rpt", Item = "fact_target"]}[Data],
+				    Typed = Table.TransformColumnTypes(View, {{"Month Start", type date}, {"Region Key", Int64.Type}, {"Target Amount", Currency.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

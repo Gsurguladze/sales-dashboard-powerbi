@@ -1,0 +1,49 @@
+table Product
+	lineageTag: 3a3a4b01-b9f7-565c-82e6-5c243f72f5e1
+
+	column 'Product Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 789ac621-18a3-5816-94df-19fb8d9373d0
+		summarizeBy: none
+		sourceColumn: Product Key
+
+		annotation SummarizationSetBy = User
+
+	column SKU
+		dataType: string
+		lineageTag: bb08b08c-c8e9-5c7a-a99c-b28c5cfd4353
+		summarizeBy: none
+		sourceColumn: SKU
+
+		annotation SummarizationSetBy = User
+
+	column Product
+		dataType: string
+		lineageTag: 45e3a876-3430-5f54-a9e2-0b62845691db
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = User
+
+	column 'Product Group'
+		dataType: string
+		lineageTag: 77c9044c-f8b5-5ada-be2b-3dd3acc3ca60
+		summarizeBy: none
+		sourceColumn: Product Group
+
+		annotation SummarizationSetBy = User
+
+	partition Product = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    View = Source{[Schema = "rpt", Item = "dim_product"]}[Data],
+				    Typed = Table.TransformColumnTypes(View, {{"Product Key", Int64.Type}, {"SKU", type text}, {"Product", type text}, {"Product Group", type text}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

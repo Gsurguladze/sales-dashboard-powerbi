@@ -1,0 +1,25 @@
+# Local SQL Server 2022 (Developer edition) for the demo. Reachable only from
+# this computer (127.0.0.1). Passwords come from .env, which is not committed.
+services:
+  sql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: salesdemo-sql
+    environment:
+      ACCEPT_EULA: "${ACCEPT_EULA:?Read the SQL Server licence terms, then set ACCEPT_EULA=Y in .env}"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD:?set MSSQL_SA_PASSWORD in .env}"
+      MSSQL_MEMORY_LIMIT_MB: "2048"
+    ports:
+      - "127.0.0.1:${SQL_PORT:-14333}:1433"
+    volumes:
+      - ./sql:/sql:ro
+      - sqldata:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -b -Q \"SELECT 1\" -o /dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 15s
+
+volumes:
+  sqldata:

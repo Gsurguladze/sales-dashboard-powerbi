@@ -1,0 +1,24 @@
+relationship c6006916-7f21-500d-8989-dede14f6e56c
+	fromColumn: Sales.'Invoice Date'
+	toColumn: Date.Date
+
+relationship 0e6f465e-41c5-5841-94f3-19091d59ae5a
+	fromColumn: Sales.'Customer Key'
+	toColumn: Customer.'Customer Key'
+
+relationship 146b323f-705e-5218-9b0c-7ee8d718aa7e
+	fromColumn: Sales.'Product Key'
+	toColumn: Product.'Product Key'
+
+relationship 72f76faa-f5c3-5eab-b815-a561c2c8f33a
+	fromColumn: Sales.'Region Key'
+	toColumn: Region.'Region Key'
+
+relationship e16293da-cff9-55cc-8d56-549e9d5e01ef
+	fromColumn: Target.'Month Start'
+	toColumn: Date.Date
+
+relationship 702098c8-6635-596c-8533-c1fd5bc07b73
+	fromColumn: Target.'Region Key'
+	toColumn: Region.'Region Key'
+

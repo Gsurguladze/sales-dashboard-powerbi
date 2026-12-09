@@ -1,0 +1,41 @@
+table Region
+	lineageTag: 98b8aec4-392b-56e1-9a28-363bc193b045
+
+	column 'Region Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f43f5daa-32da-5806-b09e-332d08ef1bad
+		summarizeBy: none
+		sourceColumn: Region Key
+
+		annotation SummarizationSetBy = User
+
+	column Region
+		dataType: string
+		lineageTag: 5c360116-007b-5320-aced-bf8d248836a2
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = User
+
+	column Country
+		dataType: string
+		lineageTag: d85146ae-12b6-5559-b92d-4c41895aaea3
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = User
+
+	partition Region = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    View = Source{[Schema = "rpt", Item = "dim_region"]}[Data],
+				    Typed = Table.TransformColumnTypes(View, {{"Region Key", Int64.Type}, {"Region", type text}, {"Country", type text}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

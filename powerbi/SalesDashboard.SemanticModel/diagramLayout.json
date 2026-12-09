@@ -1,0 +1,106 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 320,
+            "y": 180
+          },
+          "nodeIndex": "Sales",
+          "nodeLineageTag": "0feb88de-2bdc-54a1-8a38-edf84a861512",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0,
+          "expandedHeight": 300
+        },
+        {
+          "location": {
+            "x": 960,
+            "y": 180
+          },
+          "nodeIndex": "Target",
+          "nodeLineageTag": "710992fa-f7bc-5b42-97ae-3fd0810d807c",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0,
+          "expandedHeight": 248
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "Customer",
+          "nodeLineageTag": "05759126-15fd-5d77-9601-e569db1e7eda",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0,
+          "expandedHeight": 300
+        },
+        {
+          "location": {
+            "x": 640,
+            "y": 0
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "f727b6eb-ae19-58d9-bf55-5be52212f4c9",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0,
+          "expandedHeight": 300
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 360
+          },
+          "nodeIndex": "Product",
+          "nodeLineageTag": "3a3a4b01-b9f7-565c-82e6-5c243f72f5e1",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0,
+          "expandedHeight": 176
+        },
+        {
+          "location": {
+            "x": 640,
+            "y": 360
+          },
+          "nodeIndex": "Region",
+          "nodeLineageTag": "98b8aec4-392b-56e1-9a28-363bc193b045",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0,
+          "expandedHeight": 152
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 69.49404761904762,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}
